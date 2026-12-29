@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>Nour's Dev Quest — Player One</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#17152b;--panel:#211f3c;--panel2:#29264a;--ink:#fff8e8;--muted:#c0badb;--purple:#b7a4ff;--pink:#ff9acb;--yellow:#ffe58a;--mint:#9ef0c3;--blue:#8edcff;--line:#49436f;--shadow:#0b0a18;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.7 'Space Grotesk',sans-serif;background-image:radial-gradient(#39345e 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 34px));margin:auto}
+.topbar{background:#100f20;border-bottom:3px solid var(--yellow);padding:10px 0}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.pixel{font-family:'Press Start 2P',monospace;line-height:1.7}.logo{font:10px 'Press Start 2P';color:var(--yellow)}.topmeta{font:9px 'DM Mono';color:var(--muted);letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:10;background:rgba(23,21,43,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;min-height:58px}.links{display:flex;gap:20px;flex-wrap:wrap;font:9px 'Press Start 2P';color:var(--muted)}.links a:hover{color:var(--yellow)}
+.hero{padding:68px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.tiny{font:9px 'Press Start 2P';color:var(--mint);letter-spacing:.05em}.hero h1{font:clamp(25px,4.4vw,48px)/1.45 'Press Start 2P';margin:21px 0;color:var(--ink);text-shadow:4px 4px 0 #594b91}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);max-width:620px;font-size:1.03rem}.buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 15px;border:2px solid var(--yellow);background:var(--yellow);color:#24203c;font:9px 'Press Start 2P';cursor:pointer;box-shadow:4px 4px 0 #8e75a9;transition:.15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #8e75a9}.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--purple);box-shadow:4px 4px 0 #574b82}
+.player-card{background:var(--panel);border:3px solid var(--purple);padding:13px;box-shadow:7px 7px 0 #0c0b19;max-width:370px;justify-self:end;width:100%;position:relative}.player-inner{background:#17152b;border:2px dashed #5e568a;padding:15px}.avatar{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#3b3264,#1c294a);display:grid;place-items:center;position:relative;overflow:hidden;border:3px solid #6f65a5}.avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}.avatar.has img{display:block}.avatar.has .avatar-placeholder{display:none}.avatar-placeholder{text-align:center;color:var(--yellow);font:10px 'Press Start 2P';padding:20px}.avatar-placeholder .sprite{font-size:58px;display:block;margin-bottom:12px}.player-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.stat{background:var(--panel2);padding:9px}.stat small{display:block;color:var(--muted);font:8px 'DM Mono';text-transform:uppercase}.stat b{font:10px 'Press Start 2P';color:var(--mint)}
+.float{position:absolute;right:-16px;top:-18px;background:var(--pink);color:#2c1930;padding:9px 11px;font:8px 'Press Start 2P';box-shadow:3px 3px 0 #100f20;transform:rotate(4deg)}
+section{padding:54px 0;border-top:2px dashed var(--line)}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.section-title h2{font:15px/1.8 'Press Start 2P';color:var(--yellow);margin:8px 0 0}.section-title p{color:var(--muted);max-width:440px;margin:0;font-size:.88rem}.chapter{font:8px 'Press Start 2P';color:var(--mint)}
+.panel{background:var(--panel);border:2px solid var(--line);padding:19px;box-shadow:4px 4px 0 var(--shadow)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{font:10px/1.8 'Press Start 2P';color:var(--pink);margin:4px 0 12px}.panel p{color:var(--muted);margin:0}.quote{font-size:1.2rem;color:var(--ink);line-height:1.55}.quote strong{color:var(--yellow)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill{background:var(--panel);border:2px solid var(--line);padding:16px;box-shadow:3px 3px 0 var(--shadow)}.skill .icon{font-size:24px}.skill h3{font:9px 'Press Start 2P';line-height:1.8;margin:9px 0;color:var(--ink)}.skill p{color:var(--muted);font-size:.82rem;margin:0}.level{display:inline-block;margin-top:12px;color:var(--mint);font:8px 'DM Mono';border:1px solid #537d76;padding:4px 7px}
+.questlist{display:grid;gap:12px}.quest{display:grid;grid-template-columns:55px 1fr auto;gap:15px;align-items:center;background:var(--panel);border:2px solid var(--line);padding:15px;box-shadow:3px 3px 0 var(--shadow)}.qicon{width:48px;height:48px;background:var(--panel2);display:grid;place-items:center;font-size:25px;border:1px solid #625b8b}.quest h3{font:9px/1.8 'Press Start 2P';margin:0 0 7px;color:var(--pink)}.quest p{color:var(--muted);font-size:.84rem;margin:0}.qtag{font:8px 'Press Start 2P';color:var(--yellow);white-space:nowrap}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.world{background:var(--panel);border:2px solid var(--line);padding:15px;min-height:170px;position:relative}.world:nth-child(1){border-color:var(--mint)}.world:nth-child(2){border-color:var(--purple)}.world:nth-child(3){border-color:var(--pink)}.world:nth-child(4){border-color:var(--yellow)}.world small{font:8px 'DM Mono';color:var(--mint)}.world h3{font:9px/1.8 'Press Start 2P';margin:12px 0}.world p{font-size:.8rem;color:var(--muted);margin:0}.world .emoji{font-size:26px;position:absolute;right:12px;bottom:8px;opacity:.85}
+.achievement{display:flex;gap:15px;align-items:flex-start}.trophy{font-size:32px}.achievement h3{font:9px/1.8 'Press Start 2P';color:var(--yellow);margin:0 0 8px}.achievement p{color:var(--muted);margin:0}
+.track{background:var(--panel);border:2px solid var(--line);padding:18px}.trackhead{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:8px 'DM Mono';margin-bottom:10px}.bar{height:13px;background:#100f20;border:1px solid #625b8b;padding:2px;margin-bottom:15px}.bar span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--mint) 0 12px,#78cba4 12px 15px)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;gap:9px;align-items:flex-start;padding:9px;background:#19172e;color:var(--muted);font-size:.82rem}.check input{accent-color:var(--mint);margin-top:5px}
+.contact{background:var(--panel);border:3px solid var(--purple);box-shadow:6px 6px 0 var(--shadow);padding:25px;display:flex;align-items:center;justify-content:space-between;gap:18px}.contact h2{font:13px/1.8 'Press Start 2P';color:var(--yellow);margin:0 0 9px}.contact p{color:var(--muted);margin:0}
+footer{padding:25px 0 90px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:8px 'DM Mono'}
+.toolbar{position:fixed;z-index:30;bottom:12px;right:12px;display:flex;gap:7px;background:#100f20;border:2px solid var(--purple);padding:8px;box-shadow:4px 4px 0 #0008}.toolbar .btn{font-size:8px;padding:10px}.editmode [data-edit]{outline:1px dashed var(--yellow);outline-offset:3px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.player-card{justify-self:start;max-width:330px;margin-left:10px}.skills{grid-template-columns:1fr 1fr}.map{grid-template-columns:1fr 1fr}.section-title{display:block}.section-title p{margin-top:12px}.links{gap:10px;font-size:7px}}
+@media(max-width:550px){.wrap{width:calc(100% - 24px)}.topmeta{display:none}.hero{padding:48px 0}.hero h1{font-size:25px}.two,.skills,.map,.checks{grid-template-columns:1fr}.quest{grid-template-columns:42px 1fr}.qicon{width:39px;height:39px}.qtag{grid-column:2}.section-title h2{font-size:13px}.contact{display:block}.contact .btn{margin-top:17px}footer{display:block}.toolbar{left:8px;right:8px;justify-content:center}.toolbar .btn{font-size:7px;padding:9px 7px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="logo">NOUR.EXE ✦</div><div class="topmeta">PLAYER 001 · DEVELOPER IN TRAINING · SAVE POINT: 2027</div></div></div>
+<nav><div class="wrap nav"><div class="tiny">✦ MY DEV QUEST</div><div class="links"><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#quests">QUESTS</a><a href="#map">WORLD MAP</a></div></div></nav>
+<main class="wrap">
+<header class="hero">
+<div><div class="tiny">WELCOME, PLAYER ONE!</div><h1>THE NEXT<br>LEVEL IS <span>ME.</span></h1>
+<p data-edit>Hi! I'm Nour, a university student starting my software development adventure. I'm learning from the ground up, collecting skills, solving challenges, and building projects one quest at a time.</p>
+<div class="buttons"><a class="btn" href="#map">▶ START THE JOURNEY</a><a class="btn alt" href="#quests">VIEW MY QUESTS</a></div>
+<p style="font:8px 'DM Mono';color:#9189b4;margin-top:18px">NO SPEEDRUNNING. JUST REAL PROGRESS.</p></div>
+<div class="player-card"><div class="float">NEW GAME!</div><div class="player-inner"><div class="tiny" style="margin-bottom:10px">PLAYER PROFILE</div><div class="avatar" id="avatar"><div class="avatar-placeholder"><span class="sprite">🧑🏻‍💻</span>UPLOAD YOUR<br>PLAYER PHOTO</div><img id="avatarImg" alt="Nour's profile photo"></div><div class="player-stats"><div class="stat"><small>CLASS</small><b>CODER</b></div><div class="stat"><small>STATUS</small><b>LEARNING</b></div><div class="stat"><small>MAIN QUEST</small><b>INTERNSHIP</b></div><div class="stat"><small>XP</small><b>GROWING ✦</b></div></div></div></div>
+</header>
+<section id="about"><div class="section-title"><div><div class="chapter">STAGE 01 / INTRO</div><h2>MEET THE PLAYER</h2></div><p>This portfolio is a map of the developer I'm working to become. The skills below are goals to learn—not claims that I've mastered them already.</p></div>
+<div class="two"><div class="panel"><div class="quote">“Every expert was once a beginner. <strong>This is my origin story.</strong>”</div></div><div class="panel"><h3>MY MAIN QUEST</h3><p>Build strong programming foundations, create projects that solve real problems, learn how professional developers work, and become ready for an internship.</p></div></div></section>
+<section id="skills"><div class="section-title"><div><div class="chapter">STAGE 02 / SKILL TREE</div><h2>SKILLS TO UNLOCK</h2></div><p>Unlock these in order. Start with the foundations, then move toward building complete applications.</p></div>
+<div class="skills">
+<div class="skill"><div class="icon">🐍</div><h3>PYTHON BASICS</h3><p>Variables, types, conditions, loops, functions, lists, dictionaries, files, errors.</p><span class="level">LVL 01 · START HERE</span></div>
+<div class="skill"><div class="icon">🧠</div><h3>PROBLEM SOLVING</h3><p>Break problems down, write algorithms, practise recursion, learn data structures and Big-O basics.</p><span class="level">LVL 02 · NEXT</span></div>
+<div class="skill"><div class="icon">🛠️</div><h3>DEV TOOLKIT</h3><p>VS Code, terminal, Git, GitHub, commits, branches, debugging and READMEs.</p><span class="level">LVL 02 · LEARN ALONG</span></div>
+<div class="skill"><div class="icon">🎨</div><h3>WEB DESIGN</h3><p>HTML, CSS, responsive layouts, accessibility, typography and visual hierarchy.</p><span class="level">LVL 03 · BUILD</span></div>
+<div class="skill"><div class="icon">⚡</div><h3>JAVASCRIPT</h3><p>Variables, functions, arrays, objects, DOM, events, async basics and browser storage.</p><span class="level">LVL 03 · BUILD</span></div>
+<div class="skill"><div class="icon">🗄️</div><h3>BACKEND + DATA</h3><p>HTTP, JSON, APIs, Python backend framework, SQL, databases and authentication basics.</p><span class="level">LVL 04 · ADVANCE</span></div>
+<div class="skill"><div class="icon">🧪</div><h3>CODE QUALITY</h3><p>Testing, clean code, debugging, validation, security basics and explaining decisions.</p><span class="level">LVL 04 · PROFESSIONAL</span></div>
+<div class="skill"><div class="icon">🚀</div><h3>SHIP IT</h3><p>Deploy projects, write documentation, create demos, polish GitHub and present your work.</p><span class="level">LVL 05 · SHOWCASE</span></div>
+<div class="skill"><div class="icon">🤝</div><h3>TEAM SKILLS</h3><p>Communication, asking good questions, collaboration, code reviews and learning from feedback.</p><span class="level">LVL 05 · ALWAYS</span></div>
+</div></section>
+<section id="quests"><div class="section-title"><div><div class="chapter">STAGE 03 / QUEST BOARD</div><h2>PROJECTS TO BUILD</h2></div><p>These are your missions. Finish them one at a time. A small completed project beats five unfinished ambitious ones.</p></div>
+<div class="questlist">
+<article class="quest"><div class="qicon">📜</div><div><h3>QUEST 01 — THE TASK COMPANION</h3><p>A command-line task manager: add tasks, set due dates, mark them done, and save data. Learn Python fundamentals and file handling.</p></div><div class="qtag">BEGINNER</div></article>
+<article class="quest"><div class="qicon">💰</div><div><h3>QUEST 02 — COIN KEEPER</h3><p>An expense tracker that records purchases, groups categories, calculates totals and shows a monthly report. Add validation and tests.</p></div><div class="qtag">BEGINNER+</div></article>
+<article class="quest"><div class="qicon">📅</div><div><h3>QUEST 03 — STUDY DASHBOARD</h3><p>A beautiful responsive study planner with deadlines, priorities, task filters and saved progress. Build it for the browser.</p></div><div class="qtag">WEB BUILDER</div></article>
+<article class="quest"><div class="qicon">🧩</div><div><h3>QUEST 04 — ALGORITHM ARCADE</h3><p>An interactive visualiser for sorting or searching algorithms. Let users change inputs and watch each step happen.</p></div><div class="qtag">STANDOUT</div></article>
+<article class="quest"><div class="qicon">🌱</div><div><h3>QUEST 05 — HABIT GARDEN</h3><p>A full-stack habit tracker with accounts, a database, streaks and a dashboard. Test it, document it and deploy it as a flagship project.</p></div><div class="qtag">BOSS LEVEL</div></article>
+</div></section>
+<section id="map"><div class="section-title"><div><div class="chapter">STAGE 04 / WORLD MAP</div><h2>THE LEARNING WORLDS</h2></div><p>Suggested order for your learning adventure. Take the time you need in each world; move on when you can use the skills yourself.</p></div>
+<div class="map">
+<div class="world"><small>WORLD 01</small><h3>PYTHON PLAINS</h3><p>Learn the language. Practise a little every day. Finish your first tiny app.</p><div class="emoji">🐍</div></div>
+<div class="world"><small>WORLD 02</small><h3>LOGIC DUNGEON</h3><p>Algorithms, data structures, Git, GitHub, debugging and tests.</p><div class="emoji">🗝️</div></div>
+<div class="world"><small>WORLD 03</small><h3>WEB CITY</h3><p>HTML, CSS, JavaScript, responsive design and interactive projects.</p><div class="emoji">🏙️</div></div>
+<div class="world"><small>WORLD 04</small><h3>BACKEND CASTLE</h3><p>APIs, SQL, backend development, deployment and interview practice.</p><div class="emoji">🏰</div></div>
+</div></section>
+<section id="progress"><div class="section-title"><div><div class="chapter">STAGE 05 / SAVE FILE</div><h2>MY XP TRACKER</h2></div><p>Tick a milestone only when you can genuinely do it. Your checklist saves in this browser.</p></div>
+<div class="track"><div class="trackhead"><span>FOUNDATION ACHIEVEMENTS</span><span id="counter">0 / 12 UNLOCKED</span></div><div class="bar"><span id="barFill"></span></div><div class="checks" id="checks">
+<label class="check"><input type="checkbox"> I can use Python variables, conditions and loops.</label>
+<label class="check"><input type="checkbox"> I can write my own functions.</label>
+<label class="check"><input type="checkbox"> I understand lists, dictionaries and strings.</label>
+<label class="check"><input type="checkbox"> I can read and write files in Python.</label>
+<label class="check"><input type="checkbox"> I can debug a small program.</label>
+<label class="check"><input type="checkbox"> I finished my first Python project.</label>
+<label class="check"><input type="checkbox"> I can use Git commits and GitHub.</label>
+<label class="check"><input type="checkbox"> I published a clear project README.</label>
+<label class="check"><input type="checkbox"> I built a responsive HTML/CSS page.</label>
+<label class="check"><input type="checkbox"> I added JavaScript interactivity.</label>
+<label class="check"><input type="checkbox"> I understand basic APIs and SQL.</label>
+<label class="check"><input type="checkbox"> I can explain two projects I built.</label>
+</div></div></section>
+<section id="badges"><div class="section-title"><div><div class="chapter">STAGE 06 / TROPHY ROOM</div><h2>BADGES EARNED</h2></div><p>Only completed achievements go here. More trophies will appear as you finish your quests.</p></div>
+<div class="panel achievement"><div class="trophy">🏆</div><div><h3>HENNGE BACKEND RECURSION CHALLENGE 004</h3><p>Completed all three missions, including a recursive Python solution and a successful submission.</p><div class="level">UNLOCKED · PYTHON / RECURSION / PROBLEM SOLVING</div></div></div>
+</section>
+<section id="contact"><div class="contact"><div><h2>QUEST ACCEPTED?</h2><p>I'm learning, building, and always open to the next challenge.</p></div><a class="btn" href="mailto:your.email@example.com">✉ SAY HELLO</a></div></section>
+</main>
+<footer class="wrap"><span>NOUR.EXE · SAVE OFTEN · KEEP GOING ✦</span><span>MADE WITH CURIOSITY, NOT MAGIC.</span></footer>
+<div class="toolbar"><button class="btn alt" id="uploadBtn">＋ PHOTO</button><button class="btn alt" id="editBtn">✎ EDIT INTRO</button><button class="btn" id="saveBtn">SAVE</button><input id="photoFile" type="file" accept="image/*" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const photoInput=$('#photoFile'),avatar=$('#avatar'),avatarImg=$('#avatarImg');
+$('#uploadBtn').onclick=()=>photoInput.click();
+photoInput.onchange=()=>{const f=photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Choose an image file.');const reader=new FileReader();reader.onload=()=>{avatarImg.src=reader.result;avatar.classList.add('has');try{localStorage.setItem('nourQuestPhoto',reader.result)}catch(e){alert('Photo is previewed, but too large to save locally.')}};reader.readAsDataURL(f)};
+const existingPhoto=localStorage.getItem('nourQuestPhoto');if(existingPhoto){avatarImg.src=existingPhoto;avatar.classList.add('has')}
+let edit=false;$('#editBtn').onclick=()=>{edit=!edit;const intro=$('[data-edit]');intro.contentEditable=edit?'true':'false';document.body.classList.toggle('editmode',edit);$('#editBtn').textContent=edit?'✓ DONE':'✎ EDIT INTRO';if(edit)intro.focus()};
+$('#saveBtn').onclick=()=>{localStorage.setItem('nourQuestIntro',$('[data-edit]').innerHTML);alert('Save point reached! Your intro is saved in this browser.')};
+const oldIntro=localStorage.getItem('nourQuestIntro');if(oldIntro)$('[data-edit]').innerHTML=oldIntro;
+const boxes=[...document.querySelectorAll('#checks input')],old=JSON.parse(localStorage.getItem('nourQuestChecks')||'[]');
+boxes.forEach((box,i)=>{box.checked=!!old[i];box.addEventListener('change',update)});
+function update(){const n=boxes.filter(b=>b.checked).length;$('#counter').textContent=`${n} / ${boxes.length} UNLOCKED`;$('#barFill').style.width=`${100*n/boxes.length}%`;localStorage.setItem('nourQuestChecks',JSON.stringify(boxes.map(b=>b.checked)))}update();
+</script>
+</body></html>
